@@ -13,13 +13,7 @@ type cliCommand struct {
 	callback    func() error
 }
 
-var cliCommands = map[string]cliCommand{
-	"exit": {
-		name:        "exit",
-		description: "Exit the Pokedex",
-		callback:    commandExit,
-	},
-}
+var cliCommands map[string]cliCommand
 
 func cleanInput(text string) []string {
 	cleanList := []string{}
@@ -31,6 +25,19 @@ func cleanInput(text string) []string {
 
 func startRepl() {
 	scanner := bufio.NewScanner(os.Stdin) // Scans the standard input
+
+	cliCommands = map[string]cliCommand{ // Create mapping of the commands
+		"help": {
+			name:        "help",
+			description: "Displays a help message",
+			callback:    commandHelp,
+		},
+		"exit": {
+			name:        "exit",
+			description: "Exit the Pokedex",
+			callback:    commandExit,
+		},
+	}
 
 	for {
 		fmt.Print("Pokedex >")
