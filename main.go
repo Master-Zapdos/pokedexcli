@@ -19,6 +19,11 @@ func main() {
 			description: "It displays 20 areas of the Pokemon World, calling it again, shows the next 20",
 			callback:    commandMap,
 		},
+		"bmap": {
+			name:        "bmap",
+			description: "It displays 20 areas of the Pokemon World, calling it again, shows the previous 20",
+			callback:    commandBmap,
+		},
 		"exit": {
 			name:        "exit",
 			description: "Exit the Pokedex",

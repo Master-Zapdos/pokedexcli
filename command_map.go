@@ -40,7 +40,7 @@ func commandMap(cfg *config) error {
 		return err
 	}
 
-	cfg.Previous = cfg.Next // Update the next page and the previous page
+	cfg.Previous = requestBody.Previous // Update the next page and the previous page
 	cfg.Next = requestBody.Next
 
 	for _, result := range requestBody.Results { // Print the names of the cities
