@@ -35,7 +35,9 @@ func startRepl(cfg *config) {
 			}
 
 			if cmd, ok := cliCommands[input[0]]; ok { // Call specified command
-				cmd.callback(cfg)
+				if err := cmd.callback(cfg); err != nil {
+					fmt.Errorf("%s error: %v", cmd.name, err)
+				}
 			} else {
 				fmt.Println("Unknown command")
 			}

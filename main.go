@@ -2,6 +2,8 @@ package main
 
 type config struct {
 	commands map[string]cliCommand
+	Next     string
+	Previous string
 }
 
 func main() {
@@ -12,12 +14,19 @@ func main() {
 			description: "Displays a help message",
 			callback:    commandHelp,
 		},
+		"map": {
+			name:        "map",
+			description: "It displays 20 areas of the Pokemon World, calling it again, shows the next 20",
+			callback:    commandMap,
+		},
 		"exit": {
 			name:        "exit",
 			description: "Exit the Pokedex",
 			callback:    commandExit,
 		},
 	}
+	config.Next = "https://pokeapi.co/api/v2/location-area/"
+	config.Previous = ""
 
 	startRepl(&config)
 }
